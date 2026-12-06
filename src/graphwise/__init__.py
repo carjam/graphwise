@@ -76,7 +76,7 @@ from .spanning_trees import kruskal_mst, minimum_spanning_tree, prim_mst
 from .traversal import bfs, bfs_layers, dfs, random_walk
 from .union_find import DisjointSet
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     # data structures
