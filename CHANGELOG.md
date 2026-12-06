@@ -4,7 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - unreleased
+## [0.1.1] - 2026-12-06
+
+### Changed
+- README: the install line is now `pip install graphwise`, and PyPI badges are
+  added. Version 0.1.0's PyPI page still showed the pre-release install
+  instructions.
+
+## [0.1.0] - 2026-12-06
 
 The first packaged release. It replaces the original research scripts
 (`DirectedGraph.py`, `UndirectedGraph.py`, `unionFind.py`) with the

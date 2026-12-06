@@ -2,9 +2,10 @@
 
 **Canonical graph algorithms in readable, tested, dependency-free Python, for studying them and for using them.**
 
+[![PyPI](https://img.shields.io/pypi/v/graphwise.svg)](https://pypi.org/project/graphwise/)
 [![CI](https://github.com/carjam/graphwise/actions/workflows/ci.yml/badge.svg)](https://github.com/carjam/graphwise/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/carjam/graphwise/blob/main/LICENSE)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+[![Python versions](https://img.shields.io/pypi/pyversions/graphwise.svg)](https://pypi.org/project/graphwise/)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
 Dependency resolution, routing, fraud rings, arbitrage, network resilience,
@@ -29,11 +30,8 @@ problems in one small, typed package that you can both **read** and **use**.
 Requires Python 3.10 or newer.
 
 ```bash
-pip install git+https://github.com/carjam/graphwise.git
+pip install graphwise
 ```
-
-> [!NOTE]
-> The package is not on PyPI yet. Once it is, the command will be `pip install graphwise`.
 
 ## Quick start
 
