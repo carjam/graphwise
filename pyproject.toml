@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "graphwise"
+dynamic = ["version"]
+description = "Canonical graph algorithms in readable, tested, dependency-free Python, for studying them and for using them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "James Carson" }]
+keywords = [
+    "graph", "graph-algorithms", "network-analysis", "shortest-path", "dijkstra",
+    "pagerank", "louvain", "community-detection", "max-flow", "minimum-spanning-tree",
+    "topological-sort", "union-find", "algorithms", "data-structures",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100", "networkx>=3.2", "numpy", "scipy"]
+dev = ["graphwise[test]", "ruff>=0.6", "mypy>=1.10", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/carjam/graphwise"
+Source = "https://github.com/carjam/graphwise"
+Issues = "https://github.com/carjam/graphwise/issues"
+
+[tool.hatch.version]
+path = "src/graphwise/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/graphwise", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graphwise"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/graphwise"]
+addopts = "--doctest-modules --strict-markers -ra"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["graphwise"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 100
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "@overload"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PT"]
+ignore = [
+    "RUF002", "RUF003",  # allow the typographic characters (·, ², −) used in docstrings
+    "RUF022",            # __all__ is grouped by topic on purpose, not sorted
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B008", "PT018"]
+
+[tool.mypy]
+strict = true
+packages = ["graphwise"]
+mypy_path = "src"
